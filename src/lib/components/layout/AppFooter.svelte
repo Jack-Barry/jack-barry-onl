@@ -25,7 +25,7 @@
 </script>
 
 <!-- Padding to account for fixed footer -->
-<div class="py-5"></div>
+<div class="py-6"></div>
 <div class="bg-body shadow vw-100 fixed-bottom" class:pt-4={!isLandingPage}>
   <div class="d-flex flex-column align-items-center gap-1">
     {#if !isLandingPage}
@@ -40,10 +40,14 @@
         </ul>
       </div>
     {/if}
-    <div class="mb-1 d-flex align-items-center fs-fine-print gap-2">
+    <div class="mb-1 d-flex flex-column align-items-center fs-fine-print">
       <div class="d-flex align-items-center">
         <CopyrightSvg transform="scale(0.6)" />
         <span>{new Date().getFullYear()} All rights reserved.</span>
+        <span class="ms-1">
+          All opinions on this site are my own and do not reflect those held by my family, employer,
+          or any other organization I am associated with.
+        </span>
       </div>
       <a href="/privacy-policy">Privacy policy</a>
     </div>
