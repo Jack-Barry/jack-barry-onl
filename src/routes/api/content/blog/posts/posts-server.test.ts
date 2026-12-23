@@ -1,7 +1,7 @@
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { getPosts } from '$lib/api/server/blogPosts';
+import { getPosts } from '#lib/api/server/blogPosts.ts';
 import { GET } from './+server';
 
 const INDEX_PATH = resolve(import.meta.dirname, '../../../../../../static/content/blog/index.json');

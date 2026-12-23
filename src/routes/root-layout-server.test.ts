@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$env/static/private', () => ({ IS_TEST: 'true' }));
+vi.mock('$app/env/private', () => ({ IS_TEST: 'true' }));
 
 import { load, prerender } from './+layout.server';
 

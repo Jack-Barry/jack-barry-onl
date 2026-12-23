@@ -1,9 +1,9 @@
 <script lang="ts">
   import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg?component';
 
-  import JbLogoSvg from '$lib/assets/jb-logo.svg?component';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { JACK_BARRY } from '$lib/utils/constants';
+  import JbLogoSvg from '#lib/assets/jb-logo.svg?component';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { JACK_BARRY } from '#lib/utils/constants.ts';
 </script>
 
 <HeadMetadata

@@ -1,14 +1,14 @@
 <script lang="ts">
   import { writable } from 'svelte/store';
 
-  import LoadingEllipsis from '$lib/components/LoadingEllipsis.svelte';
+  import LoadingEllipsis from '#lib/components/LoadingEllipsis.svelte';
   import {
     checkTrackingDataDeletionStatus,
     consentToCookieUsage,
     denyCookieUsage,
     getTrackingDataDeletionRequestId,
     userPreviouslyDeniedCookieUsage
-  } from '$lib/utils/privacy';
+  } from '#lib/utils/privacy.ts';
 
   const hasDeniedCookieUsage = userPreviouslyDeniedCookieUsage();
   let isOptedIn = writable(!hasDeniedCookieUsage);

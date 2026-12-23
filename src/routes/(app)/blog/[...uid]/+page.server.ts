@@ -1,5 +1,5 @@
 import type { EntryGenerator } from './$types';
-import { getPosts, readPost } from '$lib/api/server/blogPosts';
+import { getPosts, readPost } from '#lib/api/server/blogPosts.ts';
 
 export const prerender = true;
 

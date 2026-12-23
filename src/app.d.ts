@@ -1,6 +1,6 @@
 import '@poppanator/sveltekit-svg/dist/svg';
 
-import type { BreadcrumbConfig } from '$lib/components/layout/types';
+import type { BreadcrumbConfig } from '#lib/components/layout/types.ts';
 
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces

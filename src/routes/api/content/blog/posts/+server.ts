@@ -1,6 +1,4 @@
-import type { BlogPostWithUid } from '$lib/api/server/blogPosts.js';
-import { json } from '@sveltejs/kit';
-
+import type { BlogPostWithUid } from '#lib/api/server/blogPosts.js';
 export async function GET({ url }) {
   const postsIndex = await import('../../../../../../static/content/blog/index.json');
   const posts = postsIndex.default as BlogPostWithUid[];
@@ -21,5 +19,5 @@ export async function GET({ url }) {
     }
   }
 
-  return json(posts);
+  return Response.json(posts);
 }

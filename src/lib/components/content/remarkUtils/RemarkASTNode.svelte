@@ -2,12 +2,12 @@
   import type { RootContent } from 'hast';
   import type { HTMLAttributes } from 'svelte/elements';
   import RemarkAst from './RemarkAST.svelte';
-  import CodeSnippet from '$lib/components/content/codeSnippets/CodeSnippet.svelte';
+  import CodeSnippet from '#lib/components/content/codeSnippets/CodeSnippet.svelte';
   import {
     getCodeSnippetParamsForNode,
     isCodeSnippet
-  } from '$lib/components/content/codeSnippets/utils';
-  import Image from '$lib/components/content/Image.svelte';
+  } from '#lib/components/content/codeSnippets/utils.ts';
+  import Image from '#lib/components/content/Image.svelte';
 
   interface Props {
     content: RootContent;

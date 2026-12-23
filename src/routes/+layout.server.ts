@@ -1,4 +1,4 @@
-import { IS_TEST } from '$env/static/private';
+import { IS_TEST } from '$app/env/private';
 
 export const prerender = true;
 

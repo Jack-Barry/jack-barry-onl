@@ -1,7 +1,7 @@
 <script lang="ts">
-  import BlogPostPreview from '$lib/components/content/BlogPostPreview.svelte';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { BY_JACK_BARRY } from '$lib/utils/constants.js';
+  import BlogPostPreview from '#lib/components/content/BlogPostPreview.svelte';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { BY_JACK_BARRY } from '#lib/utils/constants.js';
 
   let { data } = $props();
 </script>

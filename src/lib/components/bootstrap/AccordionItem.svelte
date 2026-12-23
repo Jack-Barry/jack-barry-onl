@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { writable } from 'svelte/store';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
   let Collapse = writable<typeof import('bootstrap').Collapse | undefined>();
   if (browser) {

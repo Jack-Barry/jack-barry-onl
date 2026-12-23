@@ -1,10 +1,10 @@
 import satori from 'satori';
 import { html as toReactNode } from 'satori-html';
 import { Resvg } from '@resvg/resvg-js';
-import PlayfairDisplay from '$lib/assets/fonts/Playfair_Display/static/PlayfairDisplay-Medium.ttf';
-import OgImage from '$lib/components/metadata/OGImage.svelte';
-import { METADATA_IMAGE_DIMENSIONS } from '$lib/components/metadata/constants.js';
-import type { ImagePlatform } from '$lib/components/metadata/types.js';
+import PlayfairDisplay from '#lib/assets/fonts/Playfair_Display/static/PlayfairDisplay-Medium.ttf';
+import OgImage from '#lib/components/metadata/OGImage.svelte';
+import { METADATA_IMAGE_DIMENSIONS } from '#lib/components/metadata/constants.js';
+import type { ImagePlatform } from '#lib/components/metadata/types.js';
 import { render } from 'svelte/server';
 
 export const GET = async ({ url }) => {

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { HeapApi } from './heap';
 
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
   HEAP_APP_ID: 'test-app-id',
   HEAP_API_KEY: 'test-api-key'
 }));

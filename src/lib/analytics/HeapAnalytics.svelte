@@ -1,9 +1,9 @@
 <script module lang="ts">
   /* eslint-disable */
   // Base script available here: https://developers.heap.io/docs/web#base-installation
-  import { browser } from '$app/environment';
-  import { PUBLIC_HEAP_ID } from '$env/static/public';
-  import { userPreviouslyDeniedCookieUsage } from '$lib/utils/privacy';
+  import { browser } from '$app/env';
+  import { PUBLIC_HEAP_ID } from '$app/env/public';
+  import { userPreviouslyDeniedCookieUsage } from '#lib/utils/privacy.ts';
 
   const userAllowsAnalytics = !userPreviouslyDeniedCookieUsage();
 

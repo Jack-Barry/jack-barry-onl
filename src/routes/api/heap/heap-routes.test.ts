@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 
-vi.mock('$env/static/private', () => ({ HEAP_APP_ID: 'a', HEAP_API_KEY: '***' }));
+vi.mock('$app/env/private', () => ({ HEAP_APP_ID: 'a', HEAP_API_KEY: '***' }));
 
 import { DELETE } from './user/[userId]/+server';
 import { GET } from './user-deletion-status/[requestId]/+server';

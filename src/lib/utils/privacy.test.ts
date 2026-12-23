@@ -5,9 +5,9 @@ import {
   LOCAL_STORAGE_KEY_DELETION_REQUEST_ID
 } from './storage/constants';
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 
-vi.mock('$lib/api/client/heap', () => ({
+vi.mock('#lib/api/client/heap.ts', () => ({
   deleteUserFromHeapAnalytics: vi.fn(async () => ({ requestId: 'req-9' })),
   checkUserDeletionStatus: vi.fn(async () => ({ status: 'complete' }))
 }));
@@ -34,7 +34,7 @@ beforeEach(async () => {
   (globalThis as any).localStorage = makeLocalStorage();
   (globalThis as any).window = { location: { reload: reloadSpy } };
   reloadSpy.mockClear();
-  const heapClient = await import('$lib/api/client/heap');
+  const heapClient = await import('#lib/api/client/heap.ts');
   vi.mocked(heapClient.deleteUserFromHeapAnalytics).mockClear();
   vi.mocked(heapClient.checkUserDeletionStatus).mockClear();
 });
@@ -112,7 +112,7 @@ describe('deletion status flow', () => {
 
   it('checkTrackingDataDeletionStatus delegates to the heap client when an id is stored', async () => {
     const { checkTrackingDataDeletionStatus } = await import('./privacy');
-    const heapClient = await import('$lib/api/client/heap');
+    const heapClient = await import('#lib/api/client/heap.ts');
     (globalThis as any).localStorage.setItem(LOCAL_STORAGE_KEY_DELETION_REQUEST_ID, 'req-42');
     const result = await checkTrackingDataDeletionStatus();
     expect(heapClient.checkUserDeletionStatus).toHaveBeenCalledWith('req-42');
@@ -121,7 +121,7 @@ describe('deletion status flow', () => {
 
   it('checkTrackingDataDeletionStatus is a no-op without a stored id', async () => {
     const { checkTrackingDataDeletionStatus } = await import('./privacy');
-    const heapClient = await import('$lib/api/client/heap');
+    const heapClient = await import('#lib/api/client/heap.ts');
     expect(await checkTrackingDataDeletionStatus()).toBeUndefined();
     expect(heapClient.checkUserDeletionStatus).not.toHaveBeenCalled();
   });
@@ -130,7 +130,7 @@ describe('deletion status flow', () => {
 describe('server-side guards', () => {
   it('all privacy helpers no-op when not running in the browser', async () => {
     vi.resetModules();
-    vi.doMock('$app/environment', () => ({ browser: false }));
+    vi.doMock('$app/env', () => ({ browser: false }));
     const privacy = await import('./privacy');
 
     (globalThis as any).localStorage = makeLocalStorage();

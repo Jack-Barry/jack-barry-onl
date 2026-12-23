@@ -1,7 +1,7 @@
 <script module lang="ts">
   import classNames from 'classnames';
   import { writable } from 'svelte/store';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
   let Modal = writable<typeof import('bootstrap').Modal | undefined>();
   if (browser) {

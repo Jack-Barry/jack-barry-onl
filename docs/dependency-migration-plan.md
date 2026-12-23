@@ -133,13 +133,15 @@ Fixtures live in `tests/fixtures/content/blog/` (valid/invalid/nested posts + a
 
 ### Phase 0 — prerequisites (decisions needed from Jack)
 
-- [x] Node for local builds: `fnm install 22` done 2026-12-23 (v22.24.0); builds run
-      via `eval "$(fnm env)" && fnm use 22`. Default local node remains 26.
-- [x] `npx playwright install chromium` done for @playwright/test 1.49.1 and again for
-      1.66.1 (re-run after each major bump; browsers must match the package).
-- [x] `.env.example` committed documenting IS_TEST / HEAP_APP_ID / HEAP_API_KEY /
-      PUBLIC_HEAP_ID; local `.env` holds dummies (gitignored); real values live on Vercel.
-      Still verify the Vercel dashboard Node version before deploying kit 3 (needs ≥22.17).
+- [x] Node for local builds: `fnm install 22` done 2026-12-23 (v22.24.0); builds
+      run via `eval "$(fnm env)" && fnm use 22`. Default local node remains 26.
+- [x] `npx playwright install chromium` done for @playwright/test 1.49.1 and
+      again for 1.66.1 (re-run after each major bump; browsers must match the
+      package).
+- [x] `.env.example` committed documenting IS_TEST / HEAP_APP_ID / HEAP_API_KEY
+      / PUBLIC_HEAP_ID; local `.env` holds dummies (gitignored); real values
+      live on Vercel. Still verify the Vercel dashboard Node version before
+      deploying kit 3 (needs ≥22.17).
 
 ### Phase 1 — same-major bumps (low risk; one commit per cluster)
 
@@ -165,25 +167,30 @@ after each cluster:
    enforces `prettier --check .` and prettier minors changed output).
 5. **Runtime libs**: dayjs 1.11.23, bootstrap 5.3.9, bootstrap-icons 1.13.2,
    highlight.js 11.13.0 (language/style import paths are stable within 11.x; the
-   code-snippets e2e spec verifies), remark-rehype 11.1.2, unist-util-visit 5.2.0,
-   tslib 2.9.1, @types/bootstrap 5.2.11, @types/hast 3.0.5, tsx 4.23.16,
-   concurrently 9.2.5, @types/node 22.20.8 (stay on 22 — see Phase 3), @playwright/test
-   1.66.1 (+ browser reinstall). cross-env stays 7.0.3 (latest 7.x).
+   code-snippets e2e spec verifies), remark-rehype 11.1.2, unist-util-visit
+   5.2.0, tslib 2.9.1, @types/bootstrap 5.2.11, @types/hast 3.0.5, tsx 4.23.16,
+   concurrently 9.2.5, @types/node 22.20.8 (stay on 22 — see Phase 3),
+   @playwright/test 1.66.1 (+ browser reinstall). cross-env stays 7.0.3 (latest
+   7.x).
 
-**Status: Phase 1 completed 2026-12-23** (commits `4dfb542`..`f1a6151`; unit 62/62,
-svelte-check 0/0, eslint clean, build:e2e OK on Node 22, e2e 57/57 on Node 26).
-Behavior fixes the safety net forced during Phase 1 (each intentional, documented):
+**Status: Phase 1 completed 2026-12-23** (commits `4dfb542`..`f1a6151`; unit
+62/62, svelte-check 0/0, eslint clean, build:e2e OK on Node 22, e2e 57/57 on
+Node 26). Behavior fixes the safety net forced during Phase 1 (each intentional,
+documented):
 
-- `expireCookie()` malformed date → RFC 7231 + hostname-scoped deletion (`ff2f8d7`);
-  the old format was silently ignored by modern Chromium, so opt-out never cleared
-  heap cookies. This was a real user-facing bug, not just a pinned quirk.
-- Svelte 5.63 deprecations fixed in five components (`class:` directives, init-time
-  prop captures → derived) so `svelte/valid-compile` passes (`b3f3165`).
-- og-images `Response(Buffer)` → `Response(Uint8Array)` for newer @types/node (`b3f3165`).
-- Playwright page objects: TS parameter properties → explicit fields (strip-only TS
-  mode rejects them); e2e consent before interacting on projects pages; accordion
-  clicks retried until Bootstrap Collapse loads; privacy e2e polls for the async
-  cookie deletion instead of racing the handler.
+- `expireCookie()` malformed date → RFC 7231 + hostname-scoped deletion
+  (`ff2f8d7`); the old format was silently ignored by modern Chromium, so
+  opt-out never cleared heap cookies. This was a real user-facing bug, not just
+  a pinned quirk.
+- Svelte 5.63 deprecations fixed in five components (`class:` directives,
+  init-time prop captures → derived) so `svelte/valid-compile` passes
+  (`b3f3165`).
+- og-images `Response(Buffer)` → `Response(Uint8Array)` for newer @types/node
+  (`b3f3165`).
+- Playwright page objects: TS parameter properties → explicit fields (strip-only
+  TS mode rejects them); e2e consent before interacting on projects pages;
+  accordion clicks retried until Bootstrap Collapse loads; privacy e2e polls for
+  the async cookie deletion instead of racing the handler.
 
 ### Phase 2 — coordinated majors (paired trains; own commit per step)
 
@@ -208,27 +215,29 @@ Notes per hop:
   preprocess/compile into separate plugins — the app's custom `stripAnnouncer`
   preprocessor and the svg plugin should be re-checked here; vps 6 also requires
   `verbatimModuleSyntax` in tsconfig (already set).
-- **A3 (sass 2.3.0)**: legacy JS API removed in sass 2.0, but compilation goes through
-  vite (which is on the modern API by now). The app's SCSS is **100% `@import`**
-  (~40 bootstrap imports in `src/scss/index.scss`): deprecated since sass 1.80 but not
-  removed until sass 3.0, so 2.3.0 compiles it with warning noise. Interim:
-  `css.preprocessorOptions.scss.silenceDeprecations: ['import']`; proper fix is a real
-  `@use`/`@forward` refactor of the bootstrap-override pattern (variables-after-@use
-  semantics change) — defer unless warnings become intolerable. Audit hand-written SCSS
-  for `/` division and global color functions before hopping.
-  **Status 2026-12-23: BLOCKED by bootstrap.** sass 2.3.0 builds fail inside
-  bootstrap 5.3.9's own SCSS (`Undefined operation "red(#0d6efd) > 0"` in
-  `divide()`/`luminance()` — sass 2 changed the global color-function semantics).
-  Not fixable app-side; keep sass 1.109.x until bootstrap ships sass-2-compatible SCSS
-  (moved to Phase 3). Also note vite 7/8 declare an *optional* peer `sass ^1.70.0`,
-  so sass 2 always needs `--legacy-peer-deps` even once bootstrap is fixed.
+- **A3 (sass 2.3.0)**: legacy JS API removed in sass 2.0, but compilation goes
+  through vite (which is on the modern API by now). The app's SCSS is **100%
+  `@import`** (~40 bootstrap imports in `src/scss/index.scss`): deprecated since
+  sass 1.80 but not removed until sass 3.0, so 2.3.0 compiles it with warning
+  noise. Interim:
+  `css.preprocessorOptions.scss.silenceDeprecations: ['import']`; proper fix is
+  a real `@use`/`@forward` refactor of the bootstrap-override pattern
+  (variables-after-@use semantics change) — defer unless warnings become
+  intolerable. Audit hand-written SCSS for `/` division and global color
+  functions before hopping. **Status 2026-12-23: BLOCKED by bootstrap.** sass
+  2.3.0 builds fail inside bootstrap 5.3.9's own SCSS
+  (`Undefined operation "red(#0d6efd) > 0"` in `divide()`/`luminance()` — sass 2
+  changed the global color-function semantics). Not fixable app-side; keep sass
+  1.109.x until bootstrap ships sass-2-compatible SCSS (moved to Phase 3). Also
+  note vite 7/8 declare an _optional_ peer `sass ^1.70.0`, so sass 2 always
+  needs `--legacy-peer-deps` even once bootstrap is fixed.
 - **A4 (kit 3 + vite 8)**: the big one. Kit 3 requires Node ≥22.17, TS ^6||^7.1,
   svelte ≥5.57.1, vite ≥8.0.12, vps 7. Use `npx sv migrate sveltekit-3` codemod
   where possible. App-specific work:
   - `svelte.config.js` is **removed**: `adapter`, `compilerOptions`, `csp`,
     `preprocess`, `extensions` move into `sveltekit({...})` plugin options in
     vite.config.ts.
-  - `$lib` → `#lib` via package.json `imports` with explicit extensions
+  - `#lib` → `#lib` via package.json `imports` with explicit extensions
     (app-wide rename; codemod may assist).
   - `$app/environment` → `$app/env`; `$env/static/private|public` →
     `$app/env/private|public` (app uses all three).

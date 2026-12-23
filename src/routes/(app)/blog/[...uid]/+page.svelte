@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
-  import RemarkAst from '$lib/components/content/remarkUtils/RemarkAST.svelte';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { BY_JACK_BARRY } from '$lib/utils/constants.js';
-  import { formattedDate } from '$lib/utils/dates.js';
-  import { getUserThemePreference } from '$lib/utils/theme/getUserThemePreference';
+  import { browser } from '$app/env';
+  import RemarkAst from '#lib/components/content/remarkUtils/RemarkAST.svelte';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { BY_JACK_BARRY } from '#lib/utils/constants.js';
+  import { formattedDate } from '#lib/utils/dates.js';
+  import { getUserThemePreference } from '#lib/utils/theme/getUserThemePreference.ts';
   let { data } = $props();
 
   if (browser) {

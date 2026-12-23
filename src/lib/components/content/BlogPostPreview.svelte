@@ -1,8 +1,8 @@
 <script lang="ts">
   import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg?component';
   import NewsSvg from 'bootstrap-icons/icons/newspaper.svg?component';
-  import { formattedDate } from '$lib/utils/dates';
-  import type { BlogPostWithUid } from '$lib/api/server/blogPosts';
+  import { formattedDate } from '#lib/utils/dates.ts';
+  import type { BlogPostWithUid } from '#lib/api/server/blogPosts.ts';
 
   interface Props {
     post: BlogPostWithUid;
