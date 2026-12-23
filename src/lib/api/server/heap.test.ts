@@ -56,7 +56,7 @@ describe('HeapApi.deleteUser', () => {
     expect(url).toBe(DELETION_URL);
     expect(options.method).toBe('POST');
     expect(options.headers.Authorization).toBe('Bearer tok');
-    expect(JSON.parse(options.body)).toEqual({ users: [{ user_id: 'u-1' }] });
+    expect(JSON.parse(options.body as string)).toEqual({ users: [{ user_id: 'u-1' }] });
   });
 });
 
