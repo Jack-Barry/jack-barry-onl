@@ -41,8 +41,13 @@ test('user can opt out of cookie usage if they previously opted in', async ({
     const storage = await _privacyPolicyPage.readLocalStorage();
     expect(storage[LOCAL_STORAGE_KEY_COOKIES_CONSENT]).toBeUndefined();
     expect(storage[LOCAL_STORAGE_KEY_COOKIES_DENY]).toBe('true');
-    const analyticsCookie = await _privacyPolicyPage.privacy.heapAnalyticsCookie();
-    expect(analyticsCookie).toBeUndefined();
+    // The heap-cookie deletion is async (fetch -> expire -> reload); poll for it
+    // instead of racing the handler.
+    await expect
+      .poll(async () => await _privacyPolicyPage.privacy.heapAnalyticsCookie(), {
+        timeout: 5000
+      })
+      .toBeUndefined();
   });
 });
 
