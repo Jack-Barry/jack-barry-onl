@@ -206,6 +206,13 @@ documented):
 
 Notes per hop:
 
+**Status 2026-12-23: A1, A2, A4 completed** (commits `545ac2e`, `e8793ae`, `e5c3b04`);
+A3 blocked by bootstrap (see A3 note / Phase 3). Kit 3 migration ran via
+`npx sv migrate sveltekit-3 --tasks all` plus manual fixes: `src/env.ts` explicit env
+declarations (codemod omitted `PUBLIC_HEAP_ID`), `$app/environment` stragglers in four
+components, `json()` → `Response.json()`, and test mocks retargeted to `$app/env*`.
+adapter-vercel 7 also unblocked local builds on Node 26 (both 22 and 26 build clean).
+
 - **A1 (vite 6)**: sass modern API becomes default; `resolve.conditions` changes
   (vitest 3 interacts); the `reloadPlugin` full-reload pattern in vite.config.ts
   is the recommended replacement, keep it. vps 5 requires vite 6 + drops vite 5.
