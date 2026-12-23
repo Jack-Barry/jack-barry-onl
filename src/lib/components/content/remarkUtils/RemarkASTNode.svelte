@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { RootContent } from 'hast';
+  import type { HTMLAttributes } from 'svelte/elements';
   import RemarkAst from './RemarkAST.svelte';
   import CodeSnippet from '$lib/components/content/codeSnippets/CodeSnippet.svelte';
   import {
@@ -29,7 +30,7 @@
   {:else}
     <svelte:element
       this={content.tagName}
-      {...content.properties}
+      {...content.properties as unknown as HTMLAttributes<HTMLElement>}
       class={(content.properties.className as string[])?.join(' ')}
     >
       <RemarkAst content={content.children}></RemarkAst>
