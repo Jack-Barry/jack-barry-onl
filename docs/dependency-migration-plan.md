@@ -208,16 +208,20 @@ Notes per hop:
   preprocess/compile into separate plugins — the app's custom `stripAnnouncer`
   preprocessor and the svg plugin should be re-checked here; vps 6 also requires
   `verbatimModuleSyntax` in tsconfig (already set).
-- **A3 (sass 2.3.0)**: legacy JS API removed in sass 2.0, but compilation goes
-  through vite (which is on the modern API by now). The app's SCSS is **100%
-  `@import`** (~40 bootstrap imports in `src/scss/index.scss`): deprecated since
-  sass 1.80 but not removed until sass 3.0, so 2.3.0 compiles it with warning
-  noise. Interim:
-  `css.preprocessorOptions.scss.silenceDeprecations: ['import']`; proper fix is
-  a real `@use`/`@forward` refactor of the bootstrap-override pattern
-  (variables-after-@use semantics change) — defer unless warnings become
-  intolerable. Audit hand-written SCSS for `/` division and global color
-  functions before hopping.
+- **A3 (sass 2.3.0)**: legacy JS API removed in sass 2.0, but compilation goes through
+  vite (which is on the modern API by now). The app's SCSS is **100% `@import`**
+  (~40 bootstrap imports in `src/scss/index.scss`): deprecated since sass 1.80 but not
+  removed until sass 3.0, so 2.3.0 compiles it with warning noise. Interim:
+  `css.preprocessorOptions.scss.silenceDeprecations: ['import']`; proper fix is a real
+  `@use`/`@forward` refactor of the bootstrap-override pattern (variables-after-@use
+  semantics change) — defer unless warnings become intolerable. Audit hand-written SCSS
+  for `/` division and global color functions before hopping.
+  **Status 2026-12-23: BLOCKED by bootstrap.** sass 2.3.0 builds fail inside
+  bootstrap 5.3.9's own SCSS (`Undefined operation "red(#0d6efd) > 0"` in
+  `divide()`/`luminance()` — sass 2 changed the global color-function semantics).
+  Not fixable app-side; keep sass 1.109.x until bootstrap ships sass-2-compatible SCSS
+  (moved to Phase 3). Also note vite 7/8 declare an *optional* peer `sass ^1.70.0`,
+  so sass 2 always needs `--legacy-peer-deps` even once bootstrap is fixed.
 - **A4 (kit 3 + vite 8)**: the big one. Kit 3 requires Node ≥22.17, TS ^6||^7.1,
   svelte ≥5.57.1, vite ≥8.0.12, vps 7. Use `npx sv migrate sveltekit-3` codemod
   where possible. App-specific work:
