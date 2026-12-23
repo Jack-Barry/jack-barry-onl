@@ -133,13 +133,13 @@ Fixtures live in `tests/fixtures/content/blog/` (valid/invalid/nested posts + a
 
 ### Phase 0 — prerequisites (decisions needed from Jack)
 
-- [ ] Node for local builds: `fnm install 22` (recommended, keeps adapter/config
-      untouched) **or** adopt adapter-vercel 7 in Phase 2.
-- [ ] `npx playwright install chromium` for e2e verification (browsers must
-      match the @playwright/test major; re-run `install` after the 1.66.1 bump).
-- [ ] Confirm Vercel dashboard Node version for the project (adapter 7 defaults
-      the function runtime to the build-time/dashboard version; keep @types/node
-      aligned — see Phase 3).
+- [x] Node for local builds: `fnm install 22` done 2026-12-23 (v22.24.0); builds run
+      via `eval "$(fnm env)" && fnm use 22`. Default local node remains 26.
+- [x] `npx playwright install chromium` done for @playwright/test 1.49.1 and again for
+      1.66.1 (re-run after each major bump; browsers must match the package).
+- [x] `.env.example` committed documenting IS_TEST / HEAP_APP_ID / HEAP_API_KEY /
+      PUBLIC_HEAP_ID; local `.env` holds dummies (gitignored); real values live on Vercel.
+      Still verify the Vercel dashboard Node version before deploying kit 3 (needs ≥22.17).
 
 ### Phase 1 — same-major bumps (low risk; one commit per cluster)
 
@@ -165,11 +165,25 @@ after each cluster:
    enforces `prettier --check .` and prettier minors changed output).
 5. **Runtime libs**: dayjs 1.11.23, bootstrap 5.3.9, bootstrap-icons 1.13.2,
    highlight.js 11.13.0 (language/style import paths are stable within 11.x; the
-   code-snippets e2e spec verifies), remark-rehype 11.1.2, unist-util-visit
-   5.2.0, tslib 2.9.1, @types/bootstrap 5.2.11, @types/hast 3.0.5, tsx 4.23.16,
-   concurrently 9.2.5, @types/node 22.20.8 (stay on 22 — see Phase 3),
-   @playwright/test 1.66.1 (+ browser reinstall). cross-env stays 7.0.3 (latest
-   7.x).
+   code-snippets e2e spec verifies), remark-rehype 11.1.2, unist-util-visit 5.2.0,
+   tslib 2.9.1, @types/bootstrap 5.2.11, @types/hast 3.0.5, tsx 4.23.16,
+   concurrently 9.2.5, @types/node 22.20.8 (stay on 22 — see Phase 3), @playwright/test
+   1.66.1 (+ browser reinstall). cross-env stays 7.0.3 (latest 7.x).
+
+**Status: Phase 1 completed 2026-12-23** (commits `4dfb542`..`f1a6151`; unit 62/62,
+svelte-check 0/0, eslint clean, build:e2e OK on Node 22, e2e 57/57 on Node 26).
+Behavior fixes the safety net forced during Phase 1 (each intentional, documented):
+
+- `expireCookie()` malformed date → RFC 7231 + hostname-scoped deletion (`ff2f8d7`);
+  the old format was silently ignored by modern Chromium, so opt-out never cleared
+  heap cookies. This was a real user-facing bug, not just a pinned quirk.
+- Svelte 5.63 deprecations fixed in five components (`class:` directives, init-time
+  prop captures → derived) so `svelte/valid-compile` passes (`b3f3165`).
+- og-images `Response(Buffer)` → `Response(Uint8Array)` for newer @types/node (`b3f3165`).
+- Playwright page objects: TS parameter properties → explicit fields (strip-only TS
+  mode rejects them); e2e consent before interacting on projects pages; accordion
+  clicks retried until Bootstrap Collapse loads; privacy e2e polls for the async
+  cookie deletion instead of racing the handler.
 
 ### Phase 2 — coordinated majors (paired trains; own commit per step)
 
