@@ -10,7 +10,7 @@ export class BlogIndexPage extends BasePage {
     return BlogIndexPage.URL;
   }
 
-  constructor(public page: Page) {
+  constructor(page: Page) {
     super(page);
   }
 

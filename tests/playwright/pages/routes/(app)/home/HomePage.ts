@@ -5,7 +5,7 @@ import { assertIsActiveBreadcrumb } from '../../../../utils/breadcrumb';
 export class HomePage extends BasePage {
   static URL = '/home';
 
-  constructor(public page: Page) {
+  constructor(page: Page) {
     super(page);
   }
 

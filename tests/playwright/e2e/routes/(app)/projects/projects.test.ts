@@ -1,8 +1,13 @@
 import { expect, test } from '../../../../extend';
 
 test.describe('projects pages', () => {
-  test('projects index links to the ugly json viewer', async ({ page }) => {
-    await page.goto('/projects');
+  test.beforeEach(async ({ _basePage }) => {
+    await _basePage.page.goto('/projects');
+    await _basePage.privacy.setHasConsentedToCookies(true);
+  });
+
+  test('projects index links to the ugly json viewer', async ({ _basePage }) => {
+    const page = _basePage.page;
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
 
     const breadcrumbItems = page.getByLabel('breadcrumb').locator('ol > li');
@@ -14,7 +19,8 @@ test.describe('projects pages', () => {
     await expect(page).toHaveURL('/projects/ugly-json-viewer');
   });
 
-  test('ugly json viewer pretty-prints nested stringified json', async ({ page }) => {
+  test('ugly json viewer pretty-prints nested stringified json', async ({ _basePage }) => {
+    const page = _basePage.page;
     await page.goto('/projects/ugly-json-viewer');
     const output = page.locator('pre code');
     await expect(output).toContainText('"even": "deeplier"');
@@ -24,7 +30,8 @@ test.describe('projects pages', () => {
     await expect(breadcrumbItems.last()).toHaveText('Ugly JSON Viewer');
   });
 
-  test('ugly json viewer reactively updates and resets', async ({ page }) => {
+  test('ugly json viewer reactively updates and resets', async ({ _basePage }) => {
+    const page = _basePage.page;
     await page.goto('/projects/ugly-json-viewer');
     const output = page.locator('pre code');
     const input = page.locator('#uglyJson');
