@@ -23,6 +23,21 @@ const reloadPlugin: Plugin = {
 export default defineConfig({
   plugins: [sveltekit(), svg(), rawFonts(['.ttf']), reloadPlugin],
 
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // The app's SCSS is @import-based (including ~40 bootstrap module
+        // imports). @import is deprecated since sass 1.80 and removed in sass
+        // 3.0; silence the noise until the @use/@forward refactor
+        // (see docs/dependency-migration-plan.md, train A step A3).
+        // global-builtin / color-functions / if-function warnings come from
+        // bootstrap's own SCSS (verified: none used in src/scss), which we
+        // cannot patch until a bootstrap release addresses them.
+        silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
+      }
+    }
+  },
+
   build: {
     sourcemap: true
   },
