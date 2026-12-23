@@ -1,0 +1,10 @@
+{
+  "uid": "fixture/latest-post",
+  "metadata": {
+    "title": "Fixture Latest",
+    "description": "Latest post fixture",
+    "published": "2024-03-04T05:06:07+0000"
+  },
+  "rawText": "Fixture raw text",
+  "postAsHtml": { "type": "root", "children": [] }
+}
