@@ -9,15 +9,15 @@
 
   if (browser && !!PUBLIC_HEAP_ID) {
     // @ts-expect-error
-    (window.heap = window.heap || []),
+    ((window.heap = window.heap || []),
       // @ts-expect-error
       (heap.load = function (e, t) {
         // @ts-expect-error
-        (window.heap.appid = e), (window.heap.config = t = t || {});
+        ((window.heap.appid = e), (window.heap.config = t = t || {}));
         var r = document.createElement('script');
-        (r.type = 'text/javascript'),
+        ((r.type = 'text/javascript'),
           (r.async = !0),
-          (r.src = 'https://cdn.heapanalytics.com/js/heap-' + e + '.js');
+          (r.src = 'https://cdn.heapanalytics.com/js/heap-' + e + '.js'));
         var a = document.getElementsByTagName('script')[0];
         // @ts-expect-error
         a.parentNode.insertBefore(r, a);
@@ -46,7 +46,7 @@
         )
           // @ts-expect-error
           heap[p[o]] = n(p[o]);
-      });
+      }));
 
     if (userAllowsAnalytics) {
       // @ts-expect-error

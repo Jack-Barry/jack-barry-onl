@@ -44,7 +44,9 @@ export const GET = async ({ url }) => {
   });
   const image = resvg.render();
 
-  return new Response(image.asPng(), {
+  // Uint8Array wrapper keeps the exact PNG bytes while satisfying BodyInit
+  // types under newer @types/node (Buffer<ArrayBufferLike> is not assignable).
+  return new Response(new Uint8Array(image.asPng()), {
     headers: { 'content-type': 'image/png' }
   });
 };

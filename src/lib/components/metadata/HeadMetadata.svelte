@@ -22,27 +22,30 @@
     modifiedDate = undefined
   }: Props = $props();
 
-  const ogImageSearchParams = new URLSearchParams();
-  if (ogImageTitle) {
-    ogImageSearchParams.set('title', ogImageTitle);
-  }
-  if (ogImageSubtitle) {
-    ogImageSearchParams.set('subtitle', ogImageSubtitle);
-  }
-  let baseUrl = page.url.protocol + '//' + page.url.hostname;
-  if (browser && page.url.protocol !== 'https') {
-    baseUrl += ':';
-    baseUrl += page.url.port;
-  }
   const ogImageUrl = '/api/metadata/og-images?';
 
-  const ogImageSearchParamsFacebook = new URLSearchParams(ogImageSearchParams);
-  ogImageSearchParamsFacebook.set('platform', 'facebook');
-  const ogImageUrlFacebook = ogImageUrl + ogImageSearchParamsFacebook.toString();
+  const baseUrl = $derived(
+    page.url.protocol +
+      '//' +
+      page.url.hostname +
+      (browser && page.url.protocol !== 'https' ? ':' + page.url.port : '')
+  );
 
-  const ogImageSearchParamsTwitter = new URLSearchParams(ogImageSearchParams);
-  ogImageSearchParamsTwitter.set('platform', 'twitter');
-  const ogImageUrlTwitter = baseUrl + ogImageUrl + ogImageSearchParamsTwitter.toString();
+  function searchParamsFor(platform: 'facebook' | 'twitter') {
+    const params = new URLSearchParams();
+    if (ogImageTitle) {
+      params.set('title', ogImageTitle);
+    }
+    if (ogImageSubtitle) {
+      params.set('subtitle', ogImageSubtitle);
+    }
+    params.set('platform', platform);
+    return params;
+  }
+
+  const ogImageUrlFacebook = $derived(ogImageUrl + searchParamsFor('facebook').toString());
+
+  const ogImageUrlTwitter = $derived(baseUrl + ogImageUrl + searchParamsFor('twitter').toString());
 </script>
 
 <svelte:head>
