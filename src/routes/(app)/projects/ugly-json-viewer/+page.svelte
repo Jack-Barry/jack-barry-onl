@@ -56,8 +56,11 @@
 <div class="d-flex flex-column gap-3">
   <div>
     <label for="uglyJson" class="form-label">Ugly JSON Goes Here</label>
-    <textarea bind:value={uglyJson} class="form-control font-monospace" id="uglyJson" rows="5">
-    </textarea>
+    <textarea
+      bind:value={uglyJson}
+      class="form-control font-monospace"
+      id="uglyJson"
+      rows="5"></textarea>
   </div>
   <div>
     <label for="prettyJsonIndentSize" class="form-label">Indent Size</label>

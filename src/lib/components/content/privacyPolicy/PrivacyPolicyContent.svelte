@@ -55,10 +55,11 @@
   <p>
     The anonymized data collected by Heap Analytics is retained for up to 12 months. <span
       class="text-bg-warning"
-      >By using this site with analytics tracking enabled, you consent to the use of cookies and
-      data collection (for yourself and anyone else using the browser you are using to view this
-      site) as described in this policy.</span
     >
+      By using this site with analytics tracking enabled, you consent to the use of cookies and data
+      collection (for yourself and anyone else using the browser you are using to view this site) as
+      described in this policy.
+    </span>
   </p>
   <p>
     If you're like me and block ad trackers with PiHole, cookies from <code>heapanalytics.com</code>

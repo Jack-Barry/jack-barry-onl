@@ -31,21 +31,21 @@
       (browser && page.url.protocol !== 'https' ? ':' + page.url.port : '')
   );
 
-  function searchParamsFor(platform: 'facebook' | 'twitter') {
-    const params = new URLSearchParams();
+  function queryStringFor(platform: 'facebook' | 'twitter') {
+    const parts: string[] = [];
     if (ogImageTitle) {
-      params.set('title', ogImageTitle);
+      parts.push(`title=${encodeURIComponent(ogImageTitle)}`);
     }
     if (ogImageSubtitle) {
-      params.set('subtitle', ogImageSubtitle);
+      parts.push(`subtitle=${encodeURIComponent(ogImageSubtitle)}`);
     }
-    params.set('platform', platform);
-    return params;
+    parts.push(`platform=${platform}`);
+    return parts.join('&');
   }
 
-  const ogImageUrlFacebook = $derived(ogImageUrl + searchParamsFor('facebook').toString());
+  const ogImageUrlFacebook = $derived(ogImageUrl + queryStringFor('facebook'));
 
-  const ogImageUrlTwitter = $derived(baseUrl + ogImageUrl + searchParamsFor('twitter').toString());
+  const ogImageUrlTwitter = $derived(baseUrl + ogImageUrl + queryStringFor('twitter'));
 </script>
 
 <svelte:head>

@@ -7,10 +7,10 @@
 </script>
 
 <HeadMetadata
-  siteTitle={'Professional Nerd'}
+  siteTitle="Professional Nerd"
   ogImageTitle={JACK_BARRY}
-  ogImageSubtitle={'Professional Nerd'}
-  description={'Jack Barry is a software developer based in El Paso, TX. He loves Jesus, his family, music, and tinkering with tech.'}
+  ogImageSubtitle="Professional Nerd"
+  description="Jack Barry is a software developer based in El Paso, TX. He loves Jesus, his family, music, and tinkering with tech."
 />
 
 <div class="h-main-content vw-100 p-2 d-flex flex-column justify-content-center">

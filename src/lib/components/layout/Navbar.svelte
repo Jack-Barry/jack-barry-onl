@@ -22,7 +22,7 @@
         <JbLogoSvg height="2rem" width="2rem" />
       </a>
       <ol class="breadcrumb mb-0">
-        {#each breadcrumbs as breadcrumb, index}
+        {#each breadcrumbs as breadcrumb, index (index)}
           {#if index !== breadcrumbs.length - 1}
             <li class="breadcrumb-item"><a href={breadcrumb.href}>{breadcrumb.label}</a></li>
           {:else}
