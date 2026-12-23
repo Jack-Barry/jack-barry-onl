@@ -36,7 +36,7 @@
     </button>
   </h2>
   <div {id} class="accordion-collapse collapse" data-bs-parent="#{parentId}">
-    <div class:accordion-body={true} class={bodyClass}>
+    <div class={`accordion-body ${bodyClass}`.trim()}>
       {@render children?.()}
     </div>
   </div>

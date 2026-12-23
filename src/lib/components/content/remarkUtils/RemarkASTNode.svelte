@@ -14,7 +14,7 @@
 
   let { content }: Props = $props();
 
-  const { lang: codeLang, text: codeText } = getCodeSnippetParamsForNode(content);
+  const { lang: codeLang, text: codeText } = $derived(getCodeSnippetParamsForNode(content));
 </script>
 
 {#if content.type === 'element'}

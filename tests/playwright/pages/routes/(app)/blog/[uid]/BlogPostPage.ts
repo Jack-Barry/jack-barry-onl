@@ -15,10 +15,7 @@ export class BlogPostPage extends BasePage {
     return BlogPostPage.URL_PREFIX + uid;
   }
 
-  constructor(
-    page: Page,
-    uid: string
-  ) {
+  constructor(page: Page, uid: string) {
     super(page);
     this.uid = uid;
   }

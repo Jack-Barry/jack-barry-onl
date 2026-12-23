@@ -26,7 +26,7 @@
 
 <!-- Padding to account for fixed footer -->
 <div class="py-6"></div>
-<div class="bg-body shadow vw-100 fixed-bottom" class:pt-4={!isLandingPage}>
+<div class={`bg-body shadow vw-100 fixed-bottom${isLandingPage ? '' : ' pt-4'}`}>
   <div class="d-flex flex-column align-items-center gap-1">
     {#if !isLandingPage}
       <!-- <div transition:scale class="mx-3 mx-sm-auto d-flex gap-2 align-items-center"> -->

@@ -37,41 +37,17 @@
 
   let { lang = 'shell', code }: Props = $props();
 
-  let langFn: LanguageFn;
-  switch (lang) {
-    case 'go':
-      langFn = go;
-      break;
-    case 'java':
-      langFn = java;
-      break;
-    case 'javascript':
-      langFn = javascript;
-      break;
-    case 'powershell':
-      langFn = powershell;
-      break;
-    case 'python':
-      langFn = python;
-      break;
-    case 'rust':
-      langFn = rust;
-      break;
-    case 'typescript':
-      langFn = typescript;
-      break;
-    case 'yaml':
-      langFn = yaml;
-      break;
-    case 'shell':
-    default:
-      langFn = shell;
-      break;
-  }
-
-  if (!hljs.getLanguage(lang)) {
-    hljs.registerLanguage(lang, langFn);
-  }
+  const SUPPORTED_LANGS: Record<string, LanguageFn> = {
+    go,
+    java,
+    javascript,
+    powershell,
+    python,
+    rust,
+    typescript,
+    yaml,
+    shell
+  };
 
   const codeWasCopied = writable(false);
 
@@ -83,7 +59,15 @@
     }, 2000);
   }
 
-  const highlighted = $derived(hljs.highlight(code, { language: lang }).value);
+  // Registration stays reactive (and before first highlight) so the derived
+  // value can never run against an unregistered language.
+  const highlighted = $derived.by(() => {
+    const langFn = SUPPORTED_LANGS[lang] ?? shell;
+    if (!hljs.getLanguage(lang)) {
+      hljs.registerLanguage(lang, langFn);
+    }
+    return hljs.highlight(code, { language: lang }).value;
+  });
 </script>
 
 <section class="position-relative mb-3">
