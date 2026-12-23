@@ -4,7 +4,7 @@ import { BasePage } from '../BasePage';
 export class LandingPage extends BasePage {
   static URL = '/';
 
-  constructor(public page: Page) {
+  constructor(page: Page) {
     super(page);
   }
 

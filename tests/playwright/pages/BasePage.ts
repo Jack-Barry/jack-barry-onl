@@ -7,7 +7,11 @@ import dayjs from 'dayjs';
 import { performWithRetries } from '../utils/performWithRetries';
 
 export class BasePage {
-  constructor(public page: Page) {}
+  page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
 
   /** Sets up basic endpoint mocks */
   async init() {

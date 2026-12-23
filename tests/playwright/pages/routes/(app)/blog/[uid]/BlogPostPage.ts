@@ -9,15 +9,18 @@ import { BlogIndexPage } from '../BlogIndexPage';
 
 export class BlogPostPage extends BasePage {
   private static URL_PREFIX = '/blog/';
+  uid: string;
+
   static buildUrl(uid: string) {
     return BlogPostPage.URL_PREFIX + uid;
   }
 
   constructor(
-    public page: Page,
-    public uid: string
+    page: Page,
+    uid: string
   ) {
     super(page);
+    this.uid = uid;
   }
 
   get url() {
