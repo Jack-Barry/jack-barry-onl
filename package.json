@@ -66,8 +66,6 @@
     "dayjs": "1.11.13",
     "gray-matter": "4.0.3",
     "highlight.js": "11.11.1",
-    "marked": "15.0.6",
-    "marked-highlight": "2.2.1",
     "rehype-raw": "7.0.0",
     "rehype-unwrap-images": "1.0.0",
     "remark": "15.0.1",
