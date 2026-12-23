@@ -39,15 +39,27 @@ describe('allCookies', () => {
 });
 
 describe('expireCookie', () => {
-  it('writes an expiry cookie string with path=/ (pins current dayjs format, including its quirks)', () => {
+  it('writes an expiry cookie string with path=/ in a browser-parseable date format', () => {
     expireCookie('test_cookie');
     expect(cookieWrites).toHaveLength(1);
-    // NOTE: current implementation formats as `ddd, DD MMM YYYY hh:mm:ss UTC` —
-    // a non-standard cookie date (day-of-month zero-padded + literal "UTC").
-    // Browsers may ignore such malformed expires values; this test pins the
-    // existing behavior so upgrades can detect changes to it.
+    // NOTE: behavior change (2026-12-23): the old `ddd, DD MMM YYYY hh:mm:ss UTC`
+    // rendering was a malformed HTTP date that modern Chromium ignores, so
+    // opted-out users kept their analytics cookies. Now pinned to RFC 7231.
     expect(cookieWrites[0]).toMatch(
-      /^test_cookie=; expires=\w{3}, \d{2} \w{3} \d{4} \d{2}:\d{2}:\d{2} UTC; path=\/;$/
+      /^test_cookie=; expires=\w{3}, \d{2} \w{3} \d{4} \d{2}:\d{2}:\d{2} GMT; path=\/;$/
     );
+  });
+
+  it('also writes a hostname-scoped deletion for cookies stored with an explicit Domain', () => {
+    (globalThis as any).location = { hostname: 'test.local' };
+    try {
+      expireCookie('test_cookie');
+      expect(cookieWrites).toHaveLength(2);
+      expect(cookieWrites[1]).toMatch(
+        /^test_cookie=; expires=\w{3}, \d{2} \w{3} \d{4} \d{2}:\d{2}:\d{2} GMT; path=\/; domain=test\.local;$/
+      );
+    } finally {
+      delete (globalThis as any).location;
+    }
   });
 });
