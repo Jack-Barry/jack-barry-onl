@@ -1,7 +1,24 @@
 # Dependency Migration Plan — jack-barry-onl
 
-Worktree: `workspace/worktrees/jack-barry-onl/hermes` (branch
-`hermes/migration-planning`, based on `main` @ d7ffcd7) Last updated: 2026-12-22
+Worktree: `workspace/worktrees/jack-barry-onl/hermes` (branch `hermes/migration-planning`, based on `main` @ d7ffcd7)
+Last updated: 2026-12-23
+
+## Migration status (2026-12-23)
+
+Phase 0, Phase 1, Train A (A1/A2/A4) and Train B are **complete and validated**; only
+Phase 3 (deferred/optional) items and the bootstrap-blocked sass 2 hop remain.
+Post-migration stack: SvelteKit 3.7.0, Svelte 5.63.0, Vite 8.4.5, vite-plugin-svelte
+7.4.0, vitest 5.1.2, TypeScript 6.0.3, eslint 10.17.0, eslint-plugin-svelte 3.24.1,
+prettier 3.10.3 + plugin-svelte 4.2.0, adapter-vercel 7.0.5, sass 1.109.0,
+@playwright/test 1.66.1. Validation at every milestone: unit 62/62, svelte-check 0/0,
+eslint clean, `build:e2e` OK (Node 22 and 26), Playwright e2e 57/57.
+
+**Deployment prerequisite:** kit 3 requires Node ≥22.17 — set/verify the project's
+Node.js version in the Vercel dashboard before deploying this branch.
+
+Commit trail: `0ef290d` tests · `a5b208c`+`11156eb`+… plan docs · phase 1 clusters
+`4dfb542`…`f1a6151` · cookie fix `ff2f8d7` · A1 `545ac2e` · A2 `e8793ae` · A4 `e5c3b04`
+· Train B `74d11bb`.
 
 ## 1. Current state
 
@@ -277,7 +294,12 @@ retargeted to `$app/env*`. adapter-vercel 7 also unblocked local builds on Node
     before deploying A4.
 
 **Train B — lint/format** (independent of Train A except ordering vs svelte
-versions):
+versions): **completed 2026-12-23 (`74d11bb`)** — eslint 10.17.0 + @eslint/js 10.0.1,
+eslint-plugin-svelte 3.24.1, prettier-plugin-svelte 4.2.0, `includeIgnoreFile` moved to
+`@eslint/config-helpers` (@eslint/compat dropped). New rule hits resolved: autofixed
+useless mustaches, added `each` keys (RemarkAST, Navbar), HeadMetadata builds its og-image
+query without mutable `URLSearchParams`; `svelte/no-navigation-without-resolve` disabled
+with justification (no kit `base` path, single-origin deploy).
 
 1. On eslint 9.39.5: eslint-plugin-svelte 2.46.1 → **3.24.1** (flat-config
    aliases `svelte.configs['flat/recommended'|'flat/prettier']` still exist; the
@@ -332,12 +354,13 @@ versions):
    needed).
 6. Spot-check the deployed preview URL before merging.
 
-## 6. Open questions for Jack
+## 6. Open questions for Jack — RESOLVED 2026-12-23
 
-- Node 22 via fnm vs adapter-vercel 7 first (Phase 0 decision).
-- OK to download Playwright Chromium (~170 MB)?
-- Execute Phase 1 on this branch, or keep this branch plan+tests and do upgrades
-  on separate branches per cluster?
+- Node 22 via fnm vs adapter-vercel 7 first → both done: fnm 22 installed for builds;
+  adapter-vercel 7 landed in A4 and builds on Node 26 too.
+- Playwright Chromium download → approved and installed (1.49.1 and 1.66.1 builds).
+- Execute upgrades on this branch → yes, milestone commits (done through Train B).
+- Remaining decision: Vercel dashboard Node version must be ≥22.17 before deploying.
 
 ## 7. Research notes & sources (condensed)
 
