@@ -59,16 +59,20 @@
         Personally Identifying Information is collected.
       </p>
       <p>
-        The anonymized data collected is retained for up to 12 months. <span class="text-bg-warning"
-          >By using this site with analytics tracking enabled, you consent to the use of cookies and
-          data collection as described in this site's privacy policy.</span
+        The anonymized data collected is retained for up to 12 months. <span
+          class="text-bg-warning"
         >
+          By using this site with analytics tracking enabled, you consent to the use of cookies and
+          data collection as described in this site's privacy policy.
+        </span>
       </p>
       <p>
         For more information or to opt in/out, please refer to the full <a
           href="/privacy-policy"
-          onclick={modalComponent.hideModal}>Privacy Policy</a
-        >.
+          onclick={modalComponent.hideModal}
+        >
+          Privacy Policy
+        </a>.
       </p>
     </section>
   </div>

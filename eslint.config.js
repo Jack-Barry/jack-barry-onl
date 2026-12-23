@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { includeIgnoreFile } from '@eslint/compat';
+import { includeIgnoreFile } from '@eslint/config-helpers';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import svelte from 'eslint-plugin-svelte';
@@ -20,6 +20,13 @@ export default ts.config(
         ...globals.browser,
         ...globals.node
       }
+    }
+  },
+  {
+    rules: {
+      // The app deploys to a single origin with no kit `base` path, so
+      // root-relative hrefs never need resolve(); the rule only adds noise.
+      'svelte/no-navigation-without-resolve': 'off'
     }
   },
   {

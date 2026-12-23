@@ -22,10 +22,10 @@
 </script>
 
 <HeadMetadata
-  siteTitle={'Privacy Policy'}
+  siteTitle="Privacy Policy"
   ogImageTitle={JACK_BARRY}
-  ogImageSubtitle={'Privacy Policy'}
-  description={"Privacy policy for Jack Barry's personal website"}
+  ogImageSubtitle="Privacy Policy"
+  description="Privacy policy for Jack Barry's personal website"
   {publishDate}
   {modifiedDate}
 />

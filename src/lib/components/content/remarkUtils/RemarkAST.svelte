@@ -9,6 +9,6 @@
   let { content }: Props = $props();
 </script>
 
-{#each content as node}
+{#each content as node, index (index)}
   <RemarkAstNode content={node} />
 {/each}
