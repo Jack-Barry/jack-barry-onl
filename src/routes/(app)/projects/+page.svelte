@@ -1,6 +1,6 @@
 <script lang="ts">
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { BY_JACK_BARRY } from '$lib/utils/constants';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { BY_JACK_BARRY } from '#lib/utils/constants.ts';
 </script>
 
 <HeadMetadata

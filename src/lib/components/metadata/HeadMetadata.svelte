@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
-  import { JACK_BARRY, SITE_TITLE_PREFIX } from '$lib/utils/constants';
+  import { JACK_BARRY, SITE_TITLE_PREFIX } from '#lib/utils/constants.ts';
   import { METADATA_IMAGE_DIMENSIONS } from './constants';
 
   interface Props {

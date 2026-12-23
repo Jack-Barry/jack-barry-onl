@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { checkUserDeletionStatus, deleteUserFromHeapAnalytics } from '$lib/api/client/heap';
+import { browser } from '$app/env';
+import { checkUserDeletionStatus, deleteUserFromHeapAnalytics } from '#lib/api/client/heap.ts';
 import dayjs from 'dayjs';
 import {
   LOCAL_STORAGE_KEY_COOKIES_CONSENT,

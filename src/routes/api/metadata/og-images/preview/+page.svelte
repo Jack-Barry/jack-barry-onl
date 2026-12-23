@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { METADATA_IMAGE_DIMENSIONS } from '$lib/components/metadata/constants';
-  import OgImage from '$lib/components/metadata/OGImage.svelte';
-  import type { ImagePlatform } from '$lib/components/metadata/types';
+  import { METADATA_IMAGE_DIMENSIONS } from '#lib/components/metadata/constants.ts';
+  import OgImage from '#lib/components/metadata/OGImage.svelte';
+  import type { ImagePlatform } from '#lib/components/metadata/types.ts';
 
   const title = page.url.searchParams.get('title') ?? undefined;
   const subtitle = page.url.searchParams.get('subtitle') ?? undefined;

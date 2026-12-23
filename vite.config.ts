@@ -1,3 +1,5 @@
+import adapter from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { readFileSync } from 'node:fs';
 
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -20,9 +22,63 @@ const reloadPlugin: Plugin = {
   }
 };
 
-export default defineConfig({
-  plugins: [sveltekit(), svg(), rawFonts(['.ttf']), reloadPlugin],
+const stripAnnouncer = {
+  name: 'strip-announcer',
+  markup: ({ content }: { content: string }) => {
+    const code = content.replace(/<div id="svelte-announcer" [\s\S]*?<\/div>/, '<span></span>');
 
+    return { code };
+  }
+};
+
+export default defineConfig({
+  plugins: [
+    sveltekit({
+      extensions: ['.svelte', '.svx'],
+      // Consult https://kit.svelte.dev/docs/integrations#preprocessors
+      preprocess: [vitePreprocess(), stripAnnouncer],
+      compilerOptions: {
+        // need css for generating dynamic social images
+        css: 'injected'
+      },
+
+      // See https://kit.svelte.dev/docs/adapters for more information about adapters.
+      adapter: adapter(),
+
+      csp: {
+        mode: 'auto',
+        directives: {
+          'default-src': ['self'],
+          'script-src': ['self', 'https://heapanalytics.com', 'https://*.heapanalytics.com'],
+          'img-src': [
+            'self',
+            'data:',
+            'https://heapanalytics.com',
+            'https://images.prismic.io',
+            'https://prismic-io.s3.amazonaws.com',
+            'https://storage.ko-fi.com'
+          ],
+          'style-src': [
+            'self',
+            // 'unsafe-inline', // Would like to get rid of this...
+            'https://fonts.googleapis.com',
+            'https://heapanalytics.com'
+          ],
+          'font-src': [
+            'self',
+            'https://fonts.gstatic.com',
+            'https://heapanalytics.com',
+            'https://*.auryc.com'
+          ],
+          'connect-src': ['self', 'https://heapanalytics.com', 'https://*.auryc.com'],
+          'worker-src': ['self', 'blob:']
+        }
+      }
+    }),
+    svg(),
+    rawFonts(['.ttf']),
+    reloadPlugin
+  ],
   css: {
     preprocessorOptions: {
       scss: {

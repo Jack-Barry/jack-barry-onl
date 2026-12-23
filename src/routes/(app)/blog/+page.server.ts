@@ -1,4 +1,4 @@
-import type { BlogPostWithUid } from '$lib/api/server/blogPosts.js';
+import type { BlogPostWithUid } from '#lib/api/server/blogPosts.js';
 
 export const prerender = false;
 

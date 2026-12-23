@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import JbLogoSvg from '$lib/assets/jb-logo.svg?component';
+  import JbLogoSvg from '#lib/assets/jb-logo.svg?component';
 
   let breadcrumbs = $derived(page.data?.breadcrumbs || []);
 </script>

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import AccordionItem from '$lib/components/bootstrap/AccordionItem.svelte';
-  import Image from '$lib/components/content/Image.svelte';
+  import AccordionItem from '#lib/components/bootstrap/AccordionItem.svelte';
+  import Image from '#lib/components/content/Image.svelte';
 
   const accordionId = 'aboutMeAccordion';
 </script>

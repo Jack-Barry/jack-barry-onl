@@ -1,4 +1,4 @@
-import { getLatestPost } from '$lib/api/server/blogPosts.js';
+import { getLatestPost } from '#lib/api/server/blogPosts.js';
 
 export const prerender = true;
 

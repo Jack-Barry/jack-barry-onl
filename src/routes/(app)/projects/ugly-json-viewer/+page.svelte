@@ -1,7 +1,7 @@
 <script lang="ts">
-  import CodeSnippet from '$lib/components/content/codeSnippets/CodeSnippet.svelte';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { BY_JACK_BARRY } from '$lib/utils/constants';
+  import CodeSnippet from '#lib/components/content/codeSnippets/CodeSnippet.svelte';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { BY_JACK_BARRY } from '#lib/utils/constants.ts';
 
   const defaultUglyJson = JSON.stringify({
     example: {

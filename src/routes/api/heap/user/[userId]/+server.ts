@@ -1,4 +1,4 @@
-import { HeapApi } from '$lib/api/server/heap.js';
+import { HeapApi } from '#lib/api/server/heap.js';
 
 export const prerender = false;
 

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import PrivacyPolicyContent from '$lib/components/content/privacyPolicy/PrivacyPolicyContent.svelte';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { JACK_BARRY } from '$lib/utils/constants.js';
-  import { formattedDate } from '$lib/utils/dates.js';
+  import PrivacyPolicyContent from '#lib/components/content/privacyPolicy/PrivacyPolicyContent.svelte';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { JACK_BARRY } from '#lib/utils/constants.js';
+  import { formattedDate } from '#lib/utils/dates.js';
   import {
     consentToCookieUsage,
     userPreviouslyConsentedToCookieUsage,
     userPreviouslyDeniedCookieUsage
-  } from '$lib/utils/privacy.js';
+  } from '#lib/utils/privacy.js';
 
   const publishDate = '2023-11-11T21:51:06+0000';
   const modifiedDate = '2023-12-05T02:14:43+0000';

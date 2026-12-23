@@ -1,4 +1,4 @@
-import { allCookies, expireCookie } from '$lib/utils/cookies';
+import { allCookies, expireCookie } from '#lib/utils/cookies.ts';
 
 type Cookies = Record<string, string>;
 

@@ -16,8 +16,8 @@
   import yaml from 'highlight.js/lib/languages/yaml';
   // End supported langs
 
-  import { browser } from '$app/environment';
-  import { getUserThemePreference } from '$lib/utils/theme/getUserThemePreference';
+  import { browser } from '$app/env';
+  import { getUserThemePreference } from '#lib/utils/theme/getUserThemePreference.ts';
 
   if (browser) {
     const { userPrefersDark } = getUserThemePreference();

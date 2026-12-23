@@ -1,9 +1,9 @@
 <script lang="ts">
   import ArrowRight from 'bootstrap-icons/icons/arrow-right.svg?component';
-  import AboutMeSection from '$lib/components/content/AboutMeSection.svelte';
-  import HeadMetadata from '$lib/components/metadata/HeadMetadata.svelte';
-  import { JACK_BARRY } from '$lib/utils/constants.js';
-  import BlogPostPreview from '$lib/components/content/BlogPostPreview.svelte';
+  import AboutMeSection from '#lib/components/content/AboutMeSection.svelte';
+  import HeadMetadata from '#lib/components/metadata/HeadMetadata.svelte';
+  import { JACK_BARRY } from '#lib/utils/constants.js';
+  import BlogPostPreview from '#lib/components/content/BlogPostPreview.svelte';
 
   let { data } = $props();
 </script>

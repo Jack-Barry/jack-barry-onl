@@ -1,4 +1,4 @@
-import { HEAP_API_KEY, HEAP_APP_ID } from '$env/static/private';
+import { HEAP_API_KEY, HEAP_APP_ID } from '$app/env/private';
 import type { RequestEvent } from '../../../routes/$types';
 
 const BASIC_AUTH_HEADERS = {

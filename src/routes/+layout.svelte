@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { afterNavigate, beforeNavigate } from '$app/navigation';
-  import HeapAnalytics from '$lib/analytics/HeapAnalytics.svelte';
-  import AppFooter from '$lib/components/layout/AppFooter.svelte';
-  import Breadcrumbs from '$lib/components/layout/Navbar.svelte';
-  import PrivacyPolicyModal from '$lib/components/content/privacyPolicy/PrivacyPolicyModal.svelte';
-  import { getUserThemePreference } from '$lib/utils/theme/getUserThemePreference';
+  import HeapAnalytics from '#lib/analytics/HeapAnalytics.svelte';
+  import AppFooter from '#lib/components/layout/AppFooter.svelte';
+  import Breadcrumbs from '#lib/components/layout/Navbar.svelte';
+  import PrivacyPolicyModal from '#lib/components/content/privacyPolicy/PrivacyPolicyModal.svelte';
+  import { getUserThemePreference } from '#lib/utils/theme/getUserThemePreference.ts';
 
   import '../scss/index.scss';
 
@@ -21,12 +21,14 @@
     document.body.classList.add('base-layout-mounted');
   });
 
-  beforeNavigate(async () => {
+  beforeNavigate(async ({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
     if (!browser) return;
     document.getElementsByTagName('html')[0].classList.add('pageSwitch');
   });
 
-  afterNavigate(async () => {
+  afterNavigate(async ({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
     if (!browser) return;
     await tick();
     document.getElementsByTagName('html')[0].classList.remove('pageSwitch');

@@ -1,12 +1,12 @@
 <script lang="ts">
   import { writable } from 'svelte/store';
   import { page } from '$app/state';
-  import Modal from '$lib/components/bootstrap/Modal.svelte';
+  import Modal from '#lib/components/bootstrap/Modal.svelte';
   import {
     consentToCookieUsage,
     userPreviouslyConsentedToCookieUsage,
     userPreviouslyDeniedCookieUsage
-  } from '$lib/utils/privacy';
+  } from '#lib/utils/privacy.ts';
 
   let modalComponent: Modal = $state() as Modal;
 

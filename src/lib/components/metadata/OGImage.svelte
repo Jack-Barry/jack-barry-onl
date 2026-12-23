@@ -1,5 +1,5 @@
 <script lang="ts">
-  import JbLogoSvg from '$lib/assets/jb-logo.svg?raw';
+  import JbLogoSvg from '#lib/assets/jb-logo.svg?raw';
   const decodedSvg = `data:image/svg+xml;utf8,${encodeURIComponent(JbLogoSvg)}`;
   console.log({ decodedSvg });
 

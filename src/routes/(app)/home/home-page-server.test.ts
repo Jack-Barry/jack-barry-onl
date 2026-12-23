@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/server/blogPosts.js', () => ({
+vi.mock('#lib/api/server/blogPosts.js', () => ({
   getLatestPost: async () => ({
     uid: 'latest/one',
     metadata: { title: 'Latest', description: 'D', published: '2024-05-05T00:00:00Z' },
