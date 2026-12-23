@@ -8,7 +8,7 @@ vi.mock('$env/static/private', () => ({
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-type FetchCall = [string, { method?: string; headers?: Record<string, string>; body?: string }];
+type FetchCall = [string, { method?: string; headers: Record<string, string>; body?: string }];
 
 const AUTH_URL = 'https://heapanalytics.com/api/public/v0/auth_token';
 const DELETION_URL = 'https://heapanalytics.com/api/public/v0/user_deletion';
@@ -30,7 +30,7 @@ describe('HeapApi.authorize', () => {
     await api.authorize();
 
     expect(authorizeFetch).toHaveBeenCalledTimes(1);
-    const [url, options] = authorizeFetch.mock.calls[0] as FetchCall;
+    const [url, options] = authorizeFetch.mock.calls[0] as unknown as FetchCall;
     expect(url).toBe(AUTH_URL);
     expect(options.method).toBe('POST');
     // NOTE: the implementation emits `Basic  ` with two spaces — pinned as-is.
@@ -52,7 +52,7 @@ describe('HeapApi.deleteUser', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ requestId: 'd-1' });
     expect(globalFetch).toHaveBeenCalledTimes(1);
-    const [url, options] = globalFetch.mock.calls[0] as FetchCall;
+    const [url, options] = globalFetch.mock.calls[0] as unknown as FetchCall;
     expect(url).toBe(DELETION_URL);
     expect(options.method).toBe('POST');
     expect(options.headers.Authorization).toBe('Bearer tok');
@@ -71,7 +71,7 @@ describe('HeapApi.getDeletionRequestStatus', () => {
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: 'complete' });
-    const [url, options] = globalFetch.mock.calls[0] as FetchCall;
+    const [url, options] = globalFetch.mock.calls[0] as unknown as FetchCall;
     expect(url).toBe(STATUS_URL);
     expect(options.headers.Authorization).toBe('Bearer tok');
   });
