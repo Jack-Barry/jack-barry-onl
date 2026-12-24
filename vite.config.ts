@@ -6,6 +6,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import svg from '@poppanator/sveltekit-svg';
 import { defineConfig, type Plugin } from 'vitest/config';
 import { extname, relative } from 'node:path';
+import type { PreprocessorGroup } from 'svelte/compiler';
 
 const reloadPlugin: Plugin = {
   name: 'reload',
@@ -22,11 +23,13 @@ const reloadPlugin: Plugin = {
   }
 };
 
-const stripAnnouncer = {
-  name: 'strip-announcer',
-  markup: ({ content }: { content: string }) => {
-    const code = content.replace(/<div id="svelte-announcer" [\s\S]*?<\/div>/, '<span></span>');
-
+const stripAnnouncer: PreprocessorGroup = {
+  name: 'announcer-styles-to-tailwind',
+  markup: ({ content: code }) => {
+    code = code.replace(
+      /(<div id="svelte-announcer"[^>]*?)\s+style="[^"]*"/,
+      '$1 class="tw:absolute tw:left-0 tw:top-0 tw:[clip:rect(0,0,0,0)] tw:[clip-path:inset(50%)] tw:overflow-hidden tw:whitespace-nowrap tw:w-px tw:h-px"'
+    );
     return { code };
   }
 };
